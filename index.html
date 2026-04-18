@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>KYRONG</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:black;
+  font-family:Arial;
+  overflow:hidden;
+  color:white;
+}
+
+/* MATRIX */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-3;
+}
+
+/* TITLE */
+.title{
+  position:absolute;
+  top:4%;
+  width:100%;
+  text-align:center;
+  font-size:110px;
+}
+
+.glitch{
+  color:white;
+  text-shadow:0 0 10px white, 0 0 25px red;
+}
+
+/* TEXT */
+.container{
+  position:absolute;
+  top:22%;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  width:80%;
+}
+
+.quote{
+  font-size:28px;
+  margin:20px 0;
+  color:#ccc;
+}
+
+/* GRID 2-2-2 */
+.buttons{
+  position:absolute;
+  bottom:26%;
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(2, auto);
+  justify-content:center;
+  gap:20px 60px;
+}
+
+/* BUTTON BASE */
+.btn{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:16px 28px;
+  font-size:18px;
+  border-radius:15px;
+  text-decoration:none;
+  transition:0.3s;
+  overflow:hidden;
+}
+
+/* NEON BORDER FLOW */
+.btn::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:15px;
+  background:linear-gradient(90deg, transparent, currentColor, transparent);
+  animation:borderFlow 2s linear infinite;
+  z-index:-1;
+}
+
+@keyframes borderFlow{
+  0%{transform:translateX(-100%);}
+  100%{transform:translateX(100%);}
+}
+
+/* HOVER */
+.btn:hover{
+  transform:scale(1.1);
+}
+
+/* INSTAGRAM */
+.insta{
+  background:linear-gradient(45deg,#ff004c,#ff7b00);
+  color:white;
+  animation:instaPulse 1.6s infinite;
+}
+
+/* TIKTOK */
+.tiktok{
+  background:#00f2ea;
+  color:black;
+  animation:tiktokPulse 1.6s infinite;
+}
+
+/* WHATSAPP */
+.wp{
+  background:#00ff88;
+  color:black;
+  animation:wpPulse 1.6s infinite;
+}
+
+/* PULSE */
+@keyframes instaPulse{
+  0%{box-shadow:0 0 10px #ff004c;}
+  50%{box-shadow:0 0 35px #ff004c;}
+  100%{box-shadow:0 0 10px #ff004c;}
+}
+
+@keyframes tiktokPulse{
+  0%{box-shadow:0 0 10px #00f2ea;}
+  50%{box-shadow:0 0 35px #00f2ea;}
+  100%{box-shadow:0 0 10px #00f2ea;}
+}
+
+@keyframes wpPulse{
+  0%{box-shadow:0 0 10px #00ff88;}
+  50%{box-shadow:0 0 50px #00ff88;}
+  100%{box-shadow:0 0 10px #00ff88;}
+}
+
+/* FOOTER */
+.footer{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  color:#bbb;
+  padding:6px 0;
+  background:rgba(0,0,0,0.6);
+  z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="title">
+  <div class="glitch">KYRONG</div>
+</div>
+
+<div class="container">
+<div class="quote">
+"Yola başladıklarınızı yolda bulduklarınıza değişmeyin"
+</div>
+<div class="quote">
+"Zoru görünce kaçanlardan olmayın dalgasız denizde herkes kaptan"
+</div>
+</div>
+
+<!-- 2-2-2 DÜZEN -->
+<div class="buttons">
+
+<!-- INSTAGRAM -->
+<a href="https://instagram.com/hask.kayraa" class="btn insta">
+<i class="fab fa-instagram"></i> Main Acc
+</a>
+
+<a href="https://instagram.com/vd.mrt7.7" class="btn insta">
+<i class="fab fa-instagram"></i> Sanal Acc
+</a>
+
+<!-- TIKTOK -->
+<a href="https://www.tiktok.com/@kyrong.19" class="btn tiktok">
+<i class="fab fa-tiktok"></i> Main Acc
+</a>
+
+<a href="https://www.tiktok.com/@vsac.md45" class="btn tiktok">
+<i class="fab fa-tiktok"></i> Sanal Acc
+</a>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/905362970149" class="btn wp">
+<i class="fab fa-whatsapp"></i> Main Num
+</a>
+
+<a href="https://wa.me/62895326643297" class="btn wp">
+<i class="fab fa-whatsapp"></i> Sanal Num
+</a>
+
+</div>
+
+<div class="footer">@Kyrong_affetmez</div>
+
+<script>
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+let letters="01KYRONG01".split("");
+const fontSize=14;
+const columns=canvas.width/fontSize;
+const drops=[];
+
+for(let i=0;i<columns;i++) drops[i]=1;
+
+function draw(){
+  ctx.fillStyle="rgba(0,0,0,0.05)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="#ff0000";
+  ctx.font=fontSize+"px monospace";
+
+  for(let i=0;i<drops.length;i++){
+    const text=letters[Math.floor(Math.random()*letters.length)];
+    ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+    if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+      drops[i]=0;
+
+    drops[i]++;
+  }
+}
+
+setInterval(draw,33);
+</script>
+
+</body>
+</html>
